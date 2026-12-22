@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-162701-FD54-LinearExtensionsUnderDisjointUnion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "65744b76496d97345e871d0856625a19c71df75092af9f7c2b6de05b892bfd1a",
+      "source": {
+        "revision": "4e1fe7f82ded9712cb793871a7138ab96a2d7870",
+        "path": "README.md",
+        "sha256": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55",
+        "authors": [
+          "Benoît Vignali"
+        ],
+        "locator": "Section 6, Remark 3, page 4, disjoint union",
+        "prior_credit": "Vignali gives this result in the discussion of incomparable pairs. Swee Hong Chan and Igor Pak had posed the earlier general endpoint problem."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $P=P_0\\sqcup B$ with $x,y\\in P_0$, put $M=|P|$ and $n_0=|P_0|$. Then $e(P)=\\binom{M}{n_0}e(P_0)e(B)$, $R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ and $r(P)=r(P_0)$.",
+          "title": "Linear extensions after adjoining a disjoint poset",
+          "value": "Explain why isolated components change the ordinary ratio while preserving its normalization."
+        },
+        "zh": {
+          "statement": "设 $P=P_0\\sqcup B$，$x,y\\in P_0$，$M=|P|$，$n_0=|P_0|$。则 $e(P)=\\binom{M}{n_0}e(P_0)e(B)$，$R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ 且 $r(P)=r(P_0)$。",
+          "title": "添入不相交偏序后的线性扩张",
+          "value": "说明添加独立分量如何改变原比值并保持归一化比值。"
+        }
+      }
+    }
+  }
 }
