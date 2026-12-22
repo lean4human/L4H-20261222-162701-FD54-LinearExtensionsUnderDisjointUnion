@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "65744b76496d97345e871d0856625a19c71df75092af9f7c2b6de05b892bfd1a",
-      "source": {
-        "revision": "4e1fe7f82ded9712cb793871a7138ab96a2d7870",
-        "path": "README.md",
-        "sha256": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55",
-        "authors": [
-          "Benoît Vignali"
-        ],
-        "locator": "Section 6, Remark 3, page 4, disjoint union",
-        "prior_credit": "Vignali gives this result in the discussion of incomparable pairs. Swee Hong Chan and Igor Pak had posed the earlier general endpoint problem."
-      },
       "reading": {
         "en": {
           "statement": "For $P=P_0\\sqcup B$ with $x,y\\in P_0$, put $M=|P|$ and $n_0=|P_0|$. Then $e(P)=\\binom{M}{n_0}e(P_0)e(B)$, $R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ and $r(P)=r(P_0)$.",
@@ -35,7 +23,43 @@
           "title": "添入不相交偏序后的线性扩张",
           "value": "说明添加独立分量如何改变原比值并保持归一化比值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The disjoint set B may be empty. Two isolated endpoints and a singleton B give e(P)=6.",
+        "correspondence": {
+          "conclusion": "For $P=P_0\\sqcup B$ with $x,y\\in P_0$, put $M=|P|$ and $n_0=|P_0|$. Then $e(P)=\\binom{M}{n_0}e(P_0)e(B)$, $R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ and $r(P)=r(P_0)$.",
+          "correspondence": "The two Finset erasures are induced deletions. Division uses real numbers. Every finite partial order has a linear extension, so both factors in the denominator are positive. The disjoint set B may be empty. Two isolated endpoints and a singleton B give e(P)=6.",
+          "definitions": "LinExt uses bijections from the finite subset to the initial segment of natural numbers respecting strict order. numLE counts them via Nat.card. R uses the two endpoint deletions and their joint deletion. The function r multiplies R by (n−1)/n.",
+          "hypotheses": "The variable s is the original poset, B is disjoint and Separate rules out all cross relations. Both endpoints are in s.",
+          "reviewer": "site-review-fGh3nRyeZ77nASMoHuhDM8eywQhgB5KoWmLwKQwkG00",
+          "scope": "Section 6, Remark 3, page 4, disjoint union in the pinned edition.",
+          "source_statement": "For $P=P_0\\sqcup B$ with $x,y\\in P_0$, put $M=|P|$ and $n_0=|P_0|$. Then $e(P)=\\binom{M}{n_0}e(P_0)e(B)$, $R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ and $r(P)=r(P_0)$."
+        },
+        "dependencies": "Definitions of finite orders and endpoint ratios on pages 1 and 2. The target assumes no correlation theorem. The written argument is cited separately.",
+        "domains": "Let $e(S)$ count linear extensions of a finite poset $S$, with $e(\\varnothing)=1$. Let $n=|P|\\ge 2$ and let $x,y$ be distinct, respectively minimal and maximal in $P$. All deletions are induced orders. Put $R(P;x,y)=e(P)e(P-x-y)/(e(P-x)e(P-y))$ and $r(P;x,y)=(n-1)R(P;x,y)/n$. Suppress $x,y$ when fixed.",
+        "evidence": {
+          "audit_sha256": "77f1ba94b941c2e304f2db72a54abec3ee675daef23d4abc4d4179e587752a80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "64f5378b0a2238ec46372e3fb26f0cc2f9be5c5dd0621c449dfe5cf06a23fe9f"
+        },
+        "nonvacuity": "The disjoint set B may be empty. Two isolated endpoints and a singleton B give e(P)=6.",
+        "preparer": "site-publication-4e1fe7f82ded9712cb793871a7138ab96a2d7870",
+        "reviewer": "site-review-fGh3nRyeZ77nASMoHuhDM8eywQhgB5KoWmLwKQwkG00",
+        "source_sha256": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55",
+        "target_digest": "65744b76496d97345e871d0856625a19c71df75092af9f7c2b6de05b892bfd1a"
+      },
+      "source": {
+        "authors": [
+          "Benoît Vignali"
+        ],
+        "locator": "Section 6, Remark 3, page 4, disjoint union",
+        "path": "README.md",
+        "prior_credit": "Vignali gives this result in the discussion of incomparable pairs. Swee Hong Chan and Igor Pak had posed the earlier general endpoint problem.",
+        "revision": "4e1fe7f82ded9712cb793871a7138ab96a2d7870",
+        "sha256": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55"
+      },
+      "state": "ready",
+      "target_digest": "65744b76496d97345e871d0856625a19c71df75092af9f7c2b6de05b892bfd1a"
     }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The second summand may be empty, in which case the binomial coefficient is one and both ratios are unchanged. The first summand has at least two elements.",
+      "clause": "main",
+      "conclusion": "The number of independent shuffles is the binomial coefficient of the total order and first-order size. Applying the same count after deleting endpoints and cancelling yields the displayed factor and normalization invariance.",
+      "definitions": "LinExt uses order-preserving bijections from the finite induced subtype to a finite initial segment. Every finite partial order has a linear extension and the empty order has exactly one, so the ratios on the stated endpoints have positive denominators. Separate requires disjoint vertex sets and no comparison between the summands.",
+      "dependencies": "Set union, disjointness, finite cardinality, Nat.choose and the exact real-cast ratio definitions supply the target without an assumed extension-count theorem.",
+      "hypotheses": "The fixed endpoints must be distinct and respectively minimal and maximal in the first summand. No cross-comparability means they remain endpoints after the union.",
+      "nonvacuity": "Take both summands to be nonempty antichains, for instance two endpoints and a single isolated vertex; the shuffle count and normalization identity hold nontrivially.",
+      "quantifiers": "All finite subsets for both summands and endpoints of the first are arbitrary in the common partial order; the second summand is not assumed to be an antichain.",
+      "scope_and_credit": "Benoit Vignali, fixed first edition, Section 6. The main weak bound and equality case are credited to the author and the underlying Chan and Pak question as specified in the introduction and Appendix A.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64f5378b0a2238ec46372e3fb26f0cc2f9be5c5dd0621c449dfe5cf06a23fe9f",
+  "repository": "lean4human/L4H-20261222-162701-FD54-LinearExtensionsUnderDisjointUnion",
+  "reviewer_operation": "site-review-fGh3nRyeZ77nASMoHuhDM8eywQhgB5KoWmLwKQwkG00",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The disjoint union formulas follow by interleaving independent orders. Deleting one or both of the fixed endpoints changes only the first summand size. The common factor from the second summand cancels; multiplying by the stated normalization leaves the same ratio. All corresponding hypotheses, finite orders, counting functions, conclusion and boundary cases are present in the standalone Lean statement.",
+  "source_digest": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55",
+  "target_id": "proposition"
+}

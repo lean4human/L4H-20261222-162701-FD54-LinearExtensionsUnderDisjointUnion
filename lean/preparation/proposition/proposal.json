@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let P = P0 +B be a disjoint union withx,y∈P 0,|P0| = n0 and|P| = M. Since\ne(P0 +B) =\n(M\nn0\n)\ne(P0)e(B), one hasR(P ) = R(P0) M(n 0−1)\nn0(M−1); in particularr is invariant.",
+      "id": "main",
+      "lean_fragment": "∀ (α : Type) [DecidableEq α] [PartialOrder α]\n    (s B : Finset α) (x y : α), Endpoints s x y → Separate s B →\n    let M := (s ∪ B).card\n    let n₀ := s.card\n    numLE (s ∪ B) = Nat.choose M n₀ * numLE s * numLE B ∧\n    R (s ∪ B) x y =\n      R s x y * ((M : ℝ) * ((n₀ : ℝ) - 1)) / ((n₀ : ℝ) * ((M : ℝ) - 1)) ∧\n    r (s ∪ B) x y = r s x y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4e1fe7f82ded9712cb793871a7138ab96a2d7870",
+  "reading": {
+    "en": {
+      "contribution": "Interleaving the two orders explains the invariance of the normalized endpoint ratio.",
+      "credit": "Vignali gives this result in the discussion of incomparable pairs. Swee Hong Chan and Igor Pak had posed the earlier general endpoint problem.",
+      "motivation": "Explain why isolated components change the ordinary ratio while preserving its normalization.",
+      "statement": "For $P=P_0\\sqcup B$ with $x,y\\in P_0$, put $M=|P|$ and $n_0=|P_0|$. Then $e(P)=\\binom{M}{n_0}e(P_0)e(B)$, $R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ and $r(P)=r(P_0)$.",
+      "title": "Linear extensions after adjoining a disjoint poset"
+    },
+    "zh": {
+      "contribution": "通过交错排列两个偏序的线性扩张，说明端点相关比经归一化后保持不变。",
+      "credit": "Vignali 在不可比端点一节给出了这一结果。较早的首尾元问题由 Swee Hong Chan 和 Igor Pak 提出。",
+      "motivation": "说明添加独立分量如何改变原比值并保持归一化比值。",
+      "statement": "设 $P=P_0\\sqcup B$，$x,y\\in P_0$，$M=|P|$，$n_0=|P_0|$。则 $e(P)=\\binom{M}{n_0}e(P_0)e(B)$，$R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ 且 $r(P)=r(P_0)$。",
+      "title": "添入不相交偏序后的线性扩张"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-162701-FD54-LinearExtensionsUnderDisjointUnion",
+  "review_scope": {
+    "boundary_cases": "The disjoint set B may be empty. Two isolated endpoints and a singleton B give e(P)=6.",
+    "correspondence": {
+      "conclusion": "For $P=P_0\\sqcup B$ with $x,y\\in P_0$, put $M=|P|$ and $n_0=|P_0|$. Then $e(P)=\\binom{M}{n_0}e(P_0)e(B)$, $R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ and $r(P)=r(P_0)$.",
+      "correspondence": "The two Finset erasures are induced deletions. Division uses real numbers. Every finite partial order has a linear extension, so both factors in the denominator are positive. The disjoint set B may be empty. Two isolated endpoints and a singleton B give e(P)=6.",
+      "definitions": "LinExt uses bijections from the finite subset to the initial segment of natural numbers respecting strict order. numLE counts them via Nat.card. R uses the two endpoint deletions and their joint deletion. The function r multiplies R by (n−1)/n.",
+      "hypotheses": "The variable s is the original poset, B is disjoint and Separate rules out all cross relations. Both endpoints are in s.",
+      "reviewer": "site-review-fGh3nRyeZ77nASMoHuhDM8eywQhgB5KoWmLwKQwkG00",
+      "scope": "Section 6, Remark 3, page 4, disjoint union in the pinned edition.",
+      "source_statement": "For $P=P_0\\sqcup B$ with $x,y\\in P_0$, put $M=|P|$ and $n_0=|P_0|$. Then $e(P)=\\binom{M}{n_0}e(P_0)e(B)$, $R(P)=R(P_0)M(n_0-1)/(n_0(M-1))$ and $r(P)=r(P_0)$."
+    },
+    "dependencies": "Definitions of finite orders and endpoint ratios on pages 1 and 2. The target assumes no correlation theorem. The written argument is cited separately.",
+    "domains": "Let $e(S)$ count linear extensions of a finite poset $S$, with $e(\\varnothing)=1$. Let $n=|P|\\ge 2$ and let $x,y$ be distinct, respectively minimal and maximal in $P$. All deletions are induced orders. Put $R(P;x,y)=e(P)e(P-x-y)/(e(P-x)e(P-y))$ and $r(P;x,y)=(n-1)R(P;x,y)/n$. Suppress $x,y$ when fixed.",
+    "nonvacuity": "The disjoint set B may be empty. Two isolated endpoints and a singleton B give e(P)=6.",
+    "preparer": "site-publication-4e1fe7f82ded9712cb793871a7138ab96a2d7870",
+    "reviewer": "site-review-fGh3nRyeZ77nASMoHuhDM8eywQhgB5KoWmLwKQwkG00",
+    "source_sha256": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55",
+    "target_digest": "65744b76496d97345e871d0856625a19c71df75092af9f7c2b6de05b892bfd1a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoît Vignali"
+    ],
+    "locator": "Section 6, Remark 3, page 4, disjoint union",
+    "path": "README.md",
+    "prior_credit": "Vignali gives this result in the discussion of incomparable pairs. Swee Hong Chan and Igor Pak had posed the earlier general endpoint problem.",
+    "revision": "4e1fe7f82ded9712cb793871a7138ab96a2d7870",
+    "sha256": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55"
+  },
+  "source_digest": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55",
+  "sources": {
+    "README.md": {
+      "sha256": "6f51b54978c85a5164e4d21d115889b66074d30620b81cb985edabea3fcd3d55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Real.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Data.Fintype.EquivFin\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Finset.Lattice.Union\nimport Mathlib.Logic.Relation\n\nvariable {α : Type} [PartialOrder α]\n\ndef LinExt (s : Finset α) : Type :=\n  {g : s ≃ Fin s.card // ∀ i j : s, (i : α) < (j : α) → g i < g j}\n\nnoncomputable def numLE (s : Finset α) : ℕ := Nat.card (LinExt s)\n\ndef Endpoints (s : Finset α) (x y : α) : Prop :=\n  x ∈ s ∧ y ∈ s ∧ x ≠ y ∧\n  (∀ z ∈ s, ¬ z < x) ∧ (∀ z ∈ s, ¬ y < z)\n\ndef Incomp (x y : α) : Prop := ¬ x ≤ y ∧ ¬ y ≤ x\n\ndef Separate (s t : Finset α) : Prop :=\n  Disjoint s t ∧ ∀ a ∈ s, ∀ b ∈ t, Incomp a b\n\nvariable [DecidableEq α]\n\ndef sQ (s : Finset α) (x y : α) : Finset α := (s.erase x).erase y\n\nnoncomputable def R (s : Finset α) (x y : α) : ℝ :=\n  ((numLE s : ℝ) * numLE (sQ s x y)) /\n    ((numLE (s.erase x) : ℝ) * numLE (s.erase y))\n\nnoncomputable def r (s : Finset α) (x y : α) : ℝ :=\n  ((s.card : ℝ) - 1) / (s.card : ℝ) * R s x y\n\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type) [DecidableEq α] [PartialOrder α]\n    (s B : Finset α) (x y : α), Endpoints s x y → Separate s B →\n    let M := (s ∪ B).card\n    let n₀ := s.card\n    numLE (s ∪ B) = Nat.choose M n₀ * numLE s * numLE B ∧\n    R (s ∪ B) x y =\n      R s x y * ((M : ℝ) * ((n₀ : ℝ) - 1)) / ((n₀ : ℝ) * ((M : ℝ) - 1)) ∧\n    r (s ∪ B) x y = r s x y\n",
+    "state": "preparing",
+    "target_digest": "65744b76496d97345e871d0856625a19c71df75092af9f7c2b6de05b892bfd1a"
+  },
+  "target_id": "proposition"
+}
